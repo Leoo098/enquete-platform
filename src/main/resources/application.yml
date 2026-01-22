@@ -1,6 +1,9 @@
 app:
   base-url: ${APP_BASE_URL:http://localhost:8080}
 
+server:
+  forward-headers-strategy: ${SERVER_FORWARD_HEADERS:framework}
+
 spring:
   application:
     name: enquete
