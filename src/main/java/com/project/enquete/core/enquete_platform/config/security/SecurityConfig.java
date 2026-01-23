@@ -4,8 +4,12 @@ import com.project.enquete.core.enquete_platform.security.CustomLogoutHandler;
 import com.project.enquete.core.enquete_platform.security.UnifiedAuthenticationSuccessHandler;
 import com.project.enquete.core.enquete_platform.security.jwt.JwtAuthenticationFilter;
 import com.project.enquete.core.enquete_platform.security.jwt.TokenRefreshFilter;
+import jakarta.servlet.*;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.Ordered;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
@@ -21,6 +25,8 @@ import org.springframework.security.oauth2.server.resource.web.authentication.Be
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+
+import java.io.IOException;
 
 @Configuration
 @EnableWebSecurity
@@ -71,6 +77,27 @@ public class SecurityConfig {
                         .clearAuthentication(true)
                 )
                 .build();
+    }
+
+    @Bean
+    public FilterRegistrationBean<Filter> securityHeadersFilter() {
+        FilterRegistrationBean<Filter> registration = new FilterRegistrationBean<>();
+        registration.setFilter((request, res, chain) -> {
+            HttpServletResponse response = (HttpServletResponse) res;
+
+            response.setHeader("Content-Security-Policy",
+                    "default-src 'self'; script-src 'self' https://accounts.google.com");
+            response.setHeader("Referrer-Policy",
+                    "strict-origin-when-cross-origin");
+            response.setHeader("Permissions-Policy",
+                    "geolocation=(), microphone=(), camera=()");
+
+            chain.doFilter(request, res);
+        });
+
+        registration.addUrlPatterns("/*");
+        registration.setOrder(Ordered.HIGHEST_PRECEDENCE);
+        return registration;
     }
 
     @Bean

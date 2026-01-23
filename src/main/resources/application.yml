@@ -29,7 +29,3 @@ spring:
 
 server:
   forward-headers-strategy: ${SERVER_FORWARD_HEADERS:framework}
-  headers:
-    content-security-policy: "default-src 'self'; script-src 'self' https://accounts.google.com"
-    referrer-policy: strict-origin-when-cross-origin
-    permissions-policy: "geolocation=(), microphone=(), camera=()"
