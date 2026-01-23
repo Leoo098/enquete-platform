@@ -86,7 +86,12 @@ public class SecurityConfig {
             HttpServletResponse response = (HttpServletResponse) res;
 
             response.setHeader("Content-Security-Policy",
-                    "default-src 'self'; script-src 'self' https://accounts.google.com");
+                    "default-src 'self'; " +
+                            "style-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'unsafe-inline'; " +
+                            "font-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net data:; " +
+                            "script-src 'self' https://accounts.google.com; " +
+                            "img-src 'self' data: https:; " +
+                            "connect-src 'self' https://accounts.google.com https://oauth2.googleapis.com;");
             response.setHeader("Referrer-Policy",
                     "strict-origin-when-cross-origin");
             response.setHeader("Permissions-Policy",
