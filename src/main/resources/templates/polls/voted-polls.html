@@ -18,7 +18,7 @@
 
 <div class="container">
     <div th:unless="${polls.empty}" class="card-grid">
-        <div th:each="poll : ${polls}" class="card" th:attr="data-poll-id=${poll.id}" onclick="redirectToPoll(this)">
+        <div th:each="poll : ${polls}" class="card poll-list" th:attr="data-poll-id=${poll.id}">
             <div class="card-header">
                 <h2 class="card-title" th:text="${poll.question}"></h2>
             </div>
@@ -61,7 +61,7 @@
                       class="badge bg-success bg-timer poll-timer"
                       th:data-expires-at="${poll.expiresAt.toEpochMilli()}">
                             <span th:text="${poll.timeLeft}"></span>
-                        </span>
+                </span>
             </div>
             <div class="card-footer" style="margin-top: 10px;">
                 <div class="polls-footer-stats">
@@ -112,16 +112,8 @@
     </small>
 </div>
 
-<div th:replace="~{fragments/timer-script :: timer-script}"></div>
-
-<script>
-    function redirectToPoll(element){
-        const pollId = element.getAttribute('data-poll-id');
-        window.location = '/poll/' + pollId;
-    }
-</script>
-
-<div th:insert="~{fragments/commons :: scripts}"></div>
+    <div th:insert="~{fragments/commons :: scripts}"></div>
+    <script src="/js/scripts.js"></script>
 </body>
 <footer>
     <div class="container">

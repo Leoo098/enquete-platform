@@ -232,7 +232,7 @@
                         <i class="fa-solid fa-lock"></i>
                         <h6>Privada</h6>
                     </div>
-                    <button th:if="${!poll.userAlreadyVoted()}" type="submit" id="btn-vote" form="pollForm" class="btn btn-primary mt-2 float-end">Confirmar</button>
+                    <button th:if="${!poll.userAlreadyVoted()}" type="submit" id="btn-vote" form="pollForm" class="btn btn-primary mt-2 float-end" disabled>Confirmar</button>
                 </div>
             </div>
 
@@ -270,27 +270,8 @@
         </div>
     </div>
 
-    <div th:replace="~{fragments/timer-script :: timer-script}"></div>
-
-    <script>
-        const currentUrl = window.location.href;
-
-        document.getElementById('staticBackdropFooter').addEventListener('show.bs.modal', function () {
-            document.getElementById('recipient-name').value = currentUrl;
-        });
-
-        document.getElementById('copyLinkBtn').addEventListener('click', function() {
-        navigator.clipboard.writeText(currentUrl).then(function() {
-            const toast = new bootstrap.Toast(document.getElementById('copyToast'));
-            toast.show();
-        }).catch(function(err) {
-        console.error('Erro ao copiar: ', err);
-        alert('Erro ao copiar o link');
-        });
-    });
-    </script>
-
     <div th:insert="~{fragments/commons :: scripts}"></div>
+    <script src="/js/scripts.js"></script>
 </body>
 
 <footer>

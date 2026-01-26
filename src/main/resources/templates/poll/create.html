@@ -55,14 +55,13 @@
                                          th:classappend="${#fields.hasErrors('options[' + status.index + '].text')} ? 'is-invalid' : ''"
                                          th:field="*{options[__${status.index}__].text}"
                                          th:placeholder="'Opção ' + (${status.index} + 1)" required>
-                                  <button th:if="${status.index > 1}" type="button" class="remove-btn btn-danger"
-                                          onclick="removeOption(this)"><i class="fa-solid fa-minus"></i></button>
+                                  <button th:if="${status.index > 1}" type="button" class="remove-btn btn-danger"><i class="fa-solid fa-minus"></i></button>
                               </div>
                               <div class="invalid-feedback" th:errors="*{options[__${status.index}__].text}"></div>
                           </div>
                       </div>
 
-                      <button type="button" class="btn btn-secondary mt-2" onclick="addOption()" id="add-btn">
+                      <button type="button" class="btn btn-secondary mt-2" id="add-btn">
                           + Adicionar Opção
                       </button>
                   </div>
@@ -93,48 +92,7 @@
       </div>
   </div>
 
-  <script>
-      function addOption() {
-            const container = document.getElementById('options-container');
-            const currentOptions = container.querySelectorAll('.option-group').length;
-
-            if (currentOptions >= 6) {
-                alert('Máximo de 6 opções permitidas!');
-                return;
-            }
-
-            const index = currentOptions;
-
-            const newOption = `
-                <div class="option-group mb-2">
-                    <div class="input-group">
-                        <input type="text" class="form-control"
-                               name="options[${index}].text"
-                               placeholder="Opção ${index + 1}">
-                        <button type="button" class="remove-btn btn-danger" onclick="removeOption(this)"><i class="fa-solid fa-minus"></i></button>
-                    </div>
-                </div>
-            `;
-
-            container.insertAdjacentHTML('beforeend', newOption);
-        }
-
-      function removeOption(button) {
-            const container = document.getElementById('options-container');
-            const optionGroups = container.querySelectorAll('.option-group');
-
-            if (optionGroups.length > 2) {
-                button.closest('.option-group').remove();
-
-                container.querySelectorAll('.option-group').forEach((group, index) => {
-                    const input = group.querySelector('input');
-                    input.name = `options[${index}].text`;
-                    input.placeholder = `Opção ${index + 1}`;
-                });
-            }
-        }
-  </script>
-
+  <script src="/js/scripts.js"></script>
   <div th:insert="~{fragments/commons :: scripts}"></div>
 </body>
 

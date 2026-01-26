@@ -3,6 +3,7 @@ package com.project.enquete.core.enquete_platform.controller.web;
 import com.project.enquete.core.enquete_platform.controller.mappers.UserMapper;
 import com.project.enquete.core.enquete_platform.dto.form.UserForm;
 import com.project.enquete.core.enquete_platform.dto.request.UserDTO;
+import com.project.enquete.core.enquete_platform.dto.response.PollResponseDTO;
 import com.project.enquete.core.enquete_platform.dto.validator.UserValidator;
 import com.project.enquete.core.enquete_platform.model.User;
 import com.project.enquete.core.enquete_platform.security.auth.CustomAuthentication;
@@ -102,7 +103,8 @@ public class LoginViewController {
 
         jwtTokenService.storeTokensInCookies(response, user);
 
-        environmentService.createSamplePoll();
+        PollResponseDTO samplePoll = environmentService.createSamplePoll();
+        environmentService.voteSamplePoll(samplePoll);
 
         return "redirect:/";
     }

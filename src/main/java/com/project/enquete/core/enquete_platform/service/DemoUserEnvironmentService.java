@@ -1,18 +1,28 @@
 package com.project.enquete.core.enquete_platform.service;
 
+import com.project.enquete.core.enquete_platform.controller.mappers.VoteMapper;
 import com.project.enquete.core.enquete_platform.dto.request.OptionDTO;
 import com.project.enquete.core.enquete_platform.dto.request.PollDTO;
+import com.project.enquete.core.enquete_platform.dto.request.VoteDTO;
+import com.project.enquete.core.enquete_platform.dto.response.OptionResponseDTO;
+import com.project.enquete.core.enquete_platform.dto.response.PollResponseDTO;
+import com.project.enquete.core.enquete_platform.model.Option;
+import com.project.enquete.core.enquete_platform.model.Poll;
 import com.project.enquete.core.enquete_platform.model.TimeUnit;
 import com.project.enquete.core.enquete_platform.model.User;
+import com.project.enquete.core.enquete_platform.repository.OptionRepository;
+import com.project.enquete.core.enquete_platform.repository.PollRepository;
 import com.project.enquete.core.enquete_platform.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -39,20 +49,28 @@ public class DemoUserEnvironmentService {
         return user;
     }
 
-    public void createSamplePoll() {
+    public PollResponseDTO createSamplePoll() {
         OptionDTO option1 = new OptionDTO("Java", null);
         OptionDTO option2 = new OptionDTO("JavaScript", null);
         OptionDTO option3 = new OptionDTO("Python", null);
 
         PollDTO dto = new PollDTO(
                 "Qual sua linguagem de programação favorita?",
-                2,
-                TimeUnit.HOURS,
+                -1,
+                TimeUnit.MINUTES,
                 List.of(option1, option2, option3),
                 "private"
         );
 
-        pollService.createPoll(dto);
+        return pollService.createPoll(dto);
+    }
+
+    public void voteSamplePoll(PollResponseDTO responseDTO) {
+        OptionResponseDTO firstOptionDTO = responseDTO.options().get(0);
+
+        VoteDTO voteDTO = new VoteDTO(firstOptionDTO.id());
+
+        pollService.addVote(voteDTO);
     }
 
     public void cleanupOldDemoUsers() {

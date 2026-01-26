@@ -1,5 +1,6 @@
 package com.project.enquete.core.enquete_platform.repository;
 
+import com.project.enquete.core.enquete_platform.dto.response.PollResponseDTO;
 import com.project.enquete.core.enquete_platform.model.Poll;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -8,6 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public interface PollRepository extends JpaRepository<Poll, UUID> {

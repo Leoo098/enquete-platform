@@ -49,7 +49,7 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse()))
                 .httpBasic(Customizer.withDefaults())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/error", "/index", "/static/**", "/css/**", "/images/**").permitAll()
+                        .requestMatchers("/", "/error", "/index", "/static/**", "/css/**", "/js/**", "/images/**").permitAll()
                         .requestMatchers("/login/**", "/register", "/auth/demo").permitAll()
                         .requestMatchers(HttpMethod.POST, "/clients").hasRole("ADMIN")
 
@@ -89,9 +89,9 @@ public class SecurityConfig {
                     "default-src 'self'; " +
                             "style-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'unsafe-inline'; " +
                             "font-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net data:; " +
-                            "script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://accounts.google.com 'unsafe-inline' 'unsafe-eval'; " +
+                            "script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://accounts.google.com; " +
                             "img-src 'self' data: https:; " +
-                            "connect-src 'self' https://accounts.google.com https://oauth2.googleapis.com;");
+                            "connect-src 'self' https://accounts.google.com https://oauth2.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com;");
 
             response.setHeader("Referrer-Policy",
                     "strict-origin-when-cross-origin");

@@ -54,8 +54,7 @@
                        minlength="6"
                        maxlength="60"
                        th:field="*{password}"
-                       placeholder="Insira uma senha" required
-                       onkeyup="validatePassword()">
+                       placeholder="Insira uma senha" required>
             </div>
             <small>Sua senha deve conter pelo menos 6 caracteres</small>
 
@@ -63,8 +62,7 @@
                 <label for="passwordConfirmation" class="form-label">Confirmar Senha</label>
                 <input type="password" class="form-control" id="passwordConfirmation"
                        th:field="*{passwordConfirmation}"
-                       placeholder="Confirme sua senha" required
-                       onkeyup="validatePassword()">
+                       placeholder="Confirme sua senha" required>
                 <div id="passwordMessage" class="form-text"></div>
             </div>
 
@@ -75,52 +73,6 @@
     </div>
 
 </main>
-
-<script>
-    function validatePassword() {
-        const password = document.getElementById('password');
-        const passwordConfirmation = document.getElementById('passwordConfirmation');
-        const message = document.getElementById('passwordMessage');
-
-        password.classList.remove('is-valid', 'is-invalid');
-        passwordConfirmation.classList.remove('is-valid', 'is-invalid');
-        message.classList.remove('valid-feedback', 'invalid-feedback');
-
-        if (password.value === '' || passwordConfirmation.value === '') {
-            message.textContent = '';
-            return;
-        }
-
-        if (password.value === passwordConfirmation.value) {
-            password.classList.add('is-valid');
-            passwordConfirmation.classList.add('is-valid');
-            message.textContent = '✓ Senhas coincidem';
-            message.classList.add('valid-feedback');
-            submitBtn.disabled = false;
-        } else {
-            password.classList.add('is-invalid');
-            passwordConfirmation.classList.add('is-invalid');
-            message.textContent = '✗ As senhas não coincidem';
-            message.classList.add('invalid-feedback');
-            submitBtn.disabled = true;
-        }
-    }
-
-    document.addEventListener('DOMContentLoaded', function() {
-    const inputs = document.querySelectorAll('input.is-invalid');
-
-    inputs.forEach(input => {
-        input.addEventListener('input', function() {
-            if (this.value.trim() !== '') {
-                this.classList.remove('is-invalid');
-                const errorDiv = this.parentNode.querySelector('.invalid-feedback');
-                if (errorDiv) {
-                    errorDiv.style.display = 'none';
-                }
-            }
-        });
-    });
-});
-</script>
+<script src="/js/scripts.js"></script>
 </body>
 </html>
