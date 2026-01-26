@@ -11,6 +11,9 @@
 ![Bootstrap](https://img.shields.io/badge/bootstrap-%238511FA.svg?style=for-the-badge&logo=bootstrap&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
 ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
+![SSLA+](https://img.shields.io/badge/Security-SSL_A+-brightgreen)
+![SecurityHeadersA+](https://img.shields.io/badge/Security-Headers_A+-green)
+![OAuth2Google](https://img.shields.io/badge/Auth-OAuth2_Google-blue)
 
 <h2>📋 Descrição do Projeto</h2>
 
@@ -150,6 +153,22 @@ docker-compose up
 ```shell
 http://localhost:8080
 ```
+
+# 🛡️ Segurança
+
+Este projeto implementa medidas de segurança enterprise-level:
+
+## Certificações
+- ✅ SSL Labs: A+ (nota máxima)
+- ✅ Security Headers: A+ (nota máxima)
+
+## Headers de Segurança Configurados
+- Content-Security-Policy (proteção XSS)
+- Strict-Transport-Security (HTTPS forçado)
+- X-Frame-Options (anti-clickjacking)
+- X-Content-Type-Options
+- Referrer-Policy
+- Permissions-Policy
 
 ## ♦ Diagrama do Banco de Dados
 
