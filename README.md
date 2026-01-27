@@ -1,6 +1,9 @@
+</br></br>
 <div align="center">
   <img src="assets/logo-readme.png" alt="logo" height="80">
 </div>
+
+</br></br>
 
 ![Java](https://img.shields.io/badge/java-21-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Spring](https://img.shields.io/badge/spring-%236DB33F.svg?style=for-the-badge&logo=spring&logoColor=white)
@@ -11,7 +14,7 @@
 ![Bootstrap](https://img.shields.io/badge/bootstrap-%238511FA.svg?style=for-the-badge&logo=bootstrap&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
 ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
-![SSLA+](https://img.shields.io/badge/Security-SSL_A+-brightgreen)
+![SSL_A+](https://img.shields.io/badge/Security-SSL_A+-brightgreen)
 ![SecurityHeadersA+](https://img.shields.io/badge/Security-Headers_A+-green)
 ![OAuth2Google](https://img.shields.io/badge/Auth-OAuth2_Google-blue)
 
@@ -170,11 +173,16 @@ Este projeto implementa medidas de segurança enterprise-level:
 - Referrer-Policy
 - Permissions-Policy
 
+
+  <img src="assets/security_headers.JPG" alt="security headers">
+  <img src="assets/ssl_test.JPG" alt="ssl test">
+
+
 ## ♦ Diagrama do Banco de Dados
 
 <img src="assets/db_diagram.jpeg" style="display: block; margin: 0 auto; margin-block: 50px" alt="db">
 
 
-<h3>📃 License</h3>
+<h3>📃 Licença</h3>
 
 [MIT](LICENSE)
