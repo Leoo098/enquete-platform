@@ -5,6 +5,7 @@ import com.project.enquete.core.enquete_platform.dto.form.UserForm;
 import com.project.enquete.core.enquete_platform.dto.request.UserDTO;
 import com.project.enquete.core.enquete_platform.dto.response.PollResponseDTO;
 import com.project.enquete.core.enquete_platform.dto.validator.UserValidator;
+import com.project.enquete.core.enquete_platform.model.Poll;
 import com.project.enquete.core.enquete_platform.model.User;
 import com.project.enquete.core.enquete_platform.security.auth.CustomAuthentication;
 import com.project.enquete.core.enquete_platform.security.jwt.JwtTokenService;
@@ -16,6 +17,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -103,7 +105,7 @@ public class LoginViewController {
 
         jwtTokenService.storeTokensInCookies(response, user);
 
-        PollResponseDTO samplePoll = environmentService.createSamplePoll();
+        Poll samplePoll = environmentService.createSamplePoll();
         environmentService.voteSamplePoll(samplePoll);
 
         return "redirect:/";

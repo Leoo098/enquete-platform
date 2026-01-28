@@ -35,7 +35,7 @@ create table votes(
     voted_at timestamp with time zone not null,
 
     constraint fk_user foreign key (user_id) references "users"(id) on delete cascade,
-    constraint fk_option foreign key (option_id) references "options"(id)
+    constraint fk_option foreign key (option_id) references "options"(id) on delete cascade
 );
 
 create table clients(

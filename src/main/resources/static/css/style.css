@@ -506,6 +506,11 @@
             scrollbar-color: gray #e3e1e1;
         }
 
+        .card-clickable {
+          cursor: pointer;
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
         .card-details{
             max-width: 750px;
             .poll-stats{
@@ -571,6 +576,10 @@
         }
 
         .polls-page .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .trending-polls .card:hover{
             transform: translateY(-5px);
         }
 

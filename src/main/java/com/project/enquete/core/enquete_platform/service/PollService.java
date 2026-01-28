@@ -16,6 +16,7 @@ import com.project.enquete.core.enquete_platform.security.services.SecurityServi
 import com.project.enquete.core.enquete_platform.service.dto.PollVoteInfo;
 import com.project.enquete.core.enquete_platform.service.dto.UserVoteInfo;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
@@ -46,6 +47,15 @@ public class PollService {
         pollRepository.save(poll);
 
         return getPoll(poll.getId());
+    }
+
+    public Poll createDemoPoll(PollDTO pollDTO){
+        Poll poll = mapper.toEntity(pollDTO);
+        User user = securityService.getLoggedInUser();
+        poll.getOptions().forEach(option -> option.setPoll(poll));
+        poll.setCreatedBy(user);
+
+        return pollRepository.save(poll);
     }
 
     public void delete(UUID id){
