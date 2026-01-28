@@ -65,7 +65,7 @@ public class DemoUserEnvironmentService {
     }
 
     public void cleanupOldDemoUsers() {
-        Instant deleteTime = Instant.now().minus(2, ChronoUnit.MINUTES);
+        Instant deleteTime = Instant.now().minus(2, ChronoUnit.HOURS);
         userRepository.deleteByDemoUserTrueAndCreatedAtBefore(deleteTime);
     }
 }
